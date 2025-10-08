@@ -5,9 +5,9 @@
 
         ScriptParser parser = new ScriptParser(script, 0);
 
-        foreach (ICommand cmd in parser.commandList)
+        foreach (Command cmd in parser.commandList)
         {
-            Console.WriteLine(cmd.ToString()); //for testing
+            Console.WriteLine(cmd.ToString() + " " + string.Join(", ", cmd.arguments)); //for testing
             //cmd.Execute(game);
         }
     }

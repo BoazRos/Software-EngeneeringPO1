@@ -3,12 +3,14 @@
     void Execute(GameState gameState);
 }
 
-public abstract class Command
+public abstract class Command : ICommand
 {
     public string[] arguments;
+    public abstract void Execute(GameState gameState);
+
 }
 
-public class MoveCommand : Command, ICommand
+public class MoveCommand : Command
 {
     int steps;
 
@@ -18,13 +20,13 @@ public class MoveCommand : Command, ICommand
         steps = int.Parse(args[0]);
     }
 
-    public void Execute(GameState gameState)
+    public override void Execute(GameState gameState)
     {
         return;
     }
 }
 
-public class TurnCommand : Command, ICommand
+public class TurnCommand : Command
 {
     string direction;
     public TurnCommand(string[] args)
@@ -33,20 +35,7 @@ public class TurnCommand : Command, ICommand
         direction = args[0];
     }
 
-    public void Execute(GameState gameState)
-    {
-        return;
-    }
-}
-
-public class RepeatCommand : Command, ICommand
-{
-    public RepeatCommand(string[] args)
-    {
-        arguments = args;
-    }
-
-    public void Execute(GameState gameState)
+    public override void Execute(GameState gameState)
     {
         return;
     }

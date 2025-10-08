@@ -2,7 +2,7 @@ public class ScriptParser
 {
     private readonly string[] _script;
 
-    public readonly List<ICommand> commandList;
+    public readonly List<Command> commandList;
 
     public ScriptParser(string script, int baseIndentation)
     {
@@ -16,9 +16,9 @@ public class ScriptParser
         commandList = GetCommmandList(baseIndentation); //get all commands
     }
 
-    private List<ICommand> GetCommmandList(int baseIndentation)
+    private List<Command> GetCommmandList(int baseIndentation)
     {
-        List<ICommand> commandListBuilder = new List<ICommand>();
+        List<Command> commandListBuilder = new List<Command>();
 
         for (int i = 0; i < _script.Length; i++) //voor elke entry in het gegeven script
         {
