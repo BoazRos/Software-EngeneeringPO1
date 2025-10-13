@@ -7,7 +7,7 @@ interface IOption {
 }
 
 public abstract class Option : IOption {
-	public string[] IO; // Last element is output, the rest is input
+	public List<string> IO = new(); // Last element is output, the rest is input
 	public abstract void Execute();
 }
 
@@ -20,9 +20,8 @@ public class SelectExample : Option {
 
 	public override void Execute() {
 		Console.WriteLine("Choose of the examples");
-		Console.WriteLine(examplePrograms.Keys);
-		string input = Console.ReadLine();
-		IO.Append(input);
+		string program = UI.DisplayAndGetOptions(examplePrograms);
+		IO.Add(program);
 	}
 }
 
@@ -31,18 +30,35 @@ public class ImportFile : Option {
 		Console.WriteLine("Input the filepath");
 		string filePath = Console.ReadLine();
 		string fileData = FileHandler.ReadFile(filePath);
-		IO.Append(fileData);
+		IO.Add(fileData);
 	}
 }
 
 public class ExecuteProgram : Option {
     public override void Execute() {
-        throw new NotImplementedException();
+        ScriptParser parser = ScriptParser.ParseScript(IO[0]);
+		GameState gameState = new GameState();
+		if (parser == null) throw new Exception("Script must not be empty.");
+        if (parser.commandList.Count == 0) throw new Exception("No commands found.");
+
+		string output = "";
+        foreach (Command cmd in parser.commandList) {
+            cmd.Execute(gameState);
+			output += cmd.ToString() + ", ";
+        }
+
+        output += $"\n End state {gameState.character.position} facing {gameState.character.facing.ToString().ToLower()}";
+		IO.Add(output);
     }
 }
 
 public class CalculateMetrics : Option {
     public override void Execute() {
-        throw new NotImplementedException();
+        ScriptParser parser = ScriptParser.ParseScript(IO[0]);
+		int[] metrics = parser.GetMetricsList();
+
+		string output = $"No. of commands: {metrics[0]}\nMax nesting: {metrics[1]}\nNo. of repeats {metrics[2]}\n";
+		IO.Add(output);
     }
+    
 }

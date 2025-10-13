@@ -7,7 +7,7 @@ public static class FileHandler {
 		using (StreamReader reader = new StreamReader(path)) {
 			string line;
 			while ((line = reader.ReadLine()) != null) {
-				text += line;
+				text += line + "\n";
 			}
 		}
 		return text;

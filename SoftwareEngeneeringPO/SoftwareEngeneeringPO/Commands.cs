@@ -7,6 +7,7 @@ public abstract class Command : ICommand
 {
     public string[] arguments;
     public abstract void Execute(GameState gameState);
+    public abstract override string ToString();
 }
 
 public class MoveCommand : Command
@@ -22,7 +23,10 @@ public class MoveCommand : Command
     public override void Execute(GameState gameState)
     {
         gameState.character.moveForward(steps);
-        Program.textTrace.Add("Move " + string.Join(" ", arguments));
+    }
+
+    public override string ToString() {
+        return "Move " + arguments[0];
     }
 }
 
@@ -39,6 +43,9 @@ public class TurnCommand : Command
     {
         if (direction == "right") gameState.character.turnRight();
         if (direction == "left") gameState.character.turnLeft();
-        Program.textTrace.Add("Turn " + string.Join(" ", arguments));
+    }
+
+    public override string ToString() {
+        return "Turn " + arguments[0];
     }
 }

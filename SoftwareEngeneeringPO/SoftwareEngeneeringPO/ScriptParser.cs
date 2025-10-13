@@ -13,8 +13,6 @@ public class ScriptParser
     }
     public ScriptParser(string[] script, int baseIndentation)
     {
-        Program.maxNesting = baseIndentation / 4 > Program.maxNesting ? baseIndentation / 4 : Program.maxNesting; //update maxNesting als de indentation groter is dan de huidige maxNesting.
-
         _script = script.Where(x => !string.IsNullOrEmpty(x)).ToArray(); //Remove empty lines
         commandList = GetCommmandList(baseIndentation); //get all commands
     }
@@ -25,8 +23,6 @@ public class ScriptParser
 
         for (int i = 0; i < _script.Length; i++) //voor elke entry in het gegeven script
         {
-            Program.numberOfCommands += 1;
-
             string entry = _script[i].Trim(); //pak de line en trim zodat de eerste entry het commando wordt
 
             string[] line = entry.Split(' '); //maak een array van de entry. Eerste element is nu het commando, en de rest zijn de argumenten.
@@ -42,7 +38,6 @@ public class ScriptParser
                     break;
 
                 case "Repeat":
-                    Program.numerOfRepeats += 1;
 
                     int times = int.Parse(line[1]); //hoe vaak moeten we het komende geindente block herhalen
 
@@ -73,6 +68,32 @@ public class ScriptParser
             }
         }
 
+
         return commandListBuilder;
+    }
+
+    public int[] GetMetricsList() {
+        int numberOfCommands = 0;
+        int maxNesting = 0;
+        int numberOfRepeats = 0;
+
+        for (int i = 0; i < _script.Length; i++)
+        {
+            numberOfCommands += 1; 
+            if (_script[i].Trim().Split(" ")[0] == "Repeat") {
+                numberOfRepeats += 1;
+            }
+
+            int nesting = _script[i].TakeWhile(Char.IsWhiteSpace).Count() / 4;
+            if (nesting > maxNesting) {
+                maxNesting = nesting;
+            }
+        }
+
+        return new int[] { numberOfCommands, maxNesting, numberOfRepeats };
+    }
+
+    public static ScriptParser ParseScript(string script) {
+        return new ScriptParser(script, 0);
     }
 }
