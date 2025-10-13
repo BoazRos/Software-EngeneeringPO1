@@ -6,12 +6,12 @@ public class ScriptParser
 
     public readonly List<Command> commandList;
 
-    public ScriptParser(string script, int baseIndentation) 
+    public ScriptParser(string script, int baseIndentation = 0) 
         : this(script.Replace("\r\n", "\n").Replace("\r", "\n").Split("\n"), baseIndentation) //maak array door te splitten per new line. Rekening houden met filestructures van windows(?) en pass door aan de andere constructor
     {
 
     }
-    public ScriptParser(string[] script, int baseIndentation)
+    public ScriptParser(string[] script, int baseIndentation = 0)
     {
         _script = script.Where(x => !string.IsNullOrEmpty(x)).ToArray(); //Remove empty lines
         commandList = GetCommmandList(baseIndentation); //get all commands
@@ -91,9 +91,5 @@ public class ScriptParser
         }
 
         return new int[] { numberOfCommands, maxNesting, numberOfRepeats };
-    }
-
-    public static ScriptParser ParseScript(string script) {
-        return new ScriptParser(script, 0);
     }
 }

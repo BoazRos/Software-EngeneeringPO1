@@ -36,7 +36,7 @@ public class ImportFile : Option {
 
 public class ExecuteProgram : Option {
     public override void Execute() {
-        ScriptParser parser = ScriptParser.ParseScript(IO[0]);
+        ScriptParser parser = new ScriptParser(IO[0]);
 		GameState gameState = new GameState();
 		if (parser == null) throw new Exception("Script must not be empty.");
         if (parser.commandList.Count == 0) throw new Exception("No commands found.");
@@ -54,7 +54,7 @@ public class ExecuteProgram : Option {
 
 public class CalculateMetrics : Option {
     public override void Execute() {
-        ScriptParser parser = ScriptParser.ParseScript(IO[0]);
+        ScriptParser parser = new ScriptParser(IO[0]);
 		int[] metrics = parser.GetMetricsList();
 
 		string output = $"No. of commands: {metrics[0]}\nMax nesting: {metrics[1]}\nNo. of repeats {metrics[2]}\n";
