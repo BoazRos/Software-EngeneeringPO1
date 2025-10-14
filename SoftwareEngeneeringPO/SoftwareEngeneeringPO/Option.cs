@@ -1,12 +1,4 @@
-﻿using System;
-using System.IO;
-using System.Collections.Generic;
-
-interface IOption {
-	void Execute();
-}
-
-public abstract class Option : IOption {
+﻿public abstract class Option {
 	public List<string> IO = new(); // Last element is output, the rest is input
 	public abstract void Execute();
 }

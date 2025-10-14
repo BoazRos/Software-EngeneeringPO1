@@ -1,9 +1,4 @@
-﻿public interface ICommand
-{
-    void Execute(GameState gameState);
-}
-
-public abstract class Command : ICommand
+﻿public abstract class Command
 {
     public string[] arguments;
     public abstract void Execute(GameState gameState);
