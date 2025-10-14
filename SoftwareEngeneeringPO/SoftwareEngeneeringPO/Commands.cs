@@ -1,46 +1,80 @@
-﻿public abstract class Command
+﻿public interface ICommand
 {
-    public string[] arguments;
-    public abstract void Execute(GameState gameState);
-    public abstract override string ToString();
+    public abstract void Execute();
 }
 
-public class MoveCommand : Command
+public class MoveCommand : ICommand
 {
-    int steps;
+    private int steps;
+    private GameState gameState;
 
     public MoveCommand(string[] args)
     {
-        arguments = args;
         steps = int.Parse(args[0]);
+        gameState = GameState.GetInstance();
     }
 
-    public override void Execute(GameState gameState)
+    public void Execute()
     {
         gameState.character.moveForward(steps);
     }
 
     public override string ToString() {
-        return "Move " + arguments[0];
+        return "Move " + steps;
     }
 }
 
-public class TurnCommand : Command
+public class TurnCommand : ICommand
 {
-    string direction;
+    private string direction;
+    private GameState gameState;
+
     public TurnCommand(string[] args)
     {
-        arguments = args;
         direction = args[0];
+        gameState = GameState.GetInstance();
     }
 
-    public override void Execute(GameState gameState)
+    public void Execute()
     {
         if (direction == "right") gameState.character.turnRight();
-        if (direction == "left") gameState.character.turnLeft();
+        else if (direction == "left") gameState.character.turnLeft();
+        else throw new Exception("Turn command doesnt have proper input");
     }
 
     public override string ToString() {
-        return "Turn " + arguments[0];
+        return "Turn " + direction;
+    }
+}
+
+public class RepeatCommand : ICommand
+{
+    private int times;
+    private string[] body;
+    private int baseIndentationBody;
+
+    public RepeatCommand(int times, string[] body, int baseIndentationBody)
+    {
+        this.times = times;
+        this.body = body;
+        this.baseIndentationBody = baseIndentationBody;
+    }
+
+    public void Execute()
+    {
+        ScriptParser repeatParse = new ScriptParser(body, baseIndentationBody);
+
+        for (int i = 0; i < times; i++) //loop over body x times and execute the command directly
+        {
+            foreach (ICommand cmd in repeatParse.commandList)
+            {
+                cmd.Execute();
+            }
+        }
+    }
+
+    public override string ToString()
+    {
+        return "Repeat " + times;
     }
 }

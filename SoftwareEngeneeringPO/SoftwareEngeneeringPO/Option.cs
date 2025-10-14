@@ -1,4 +1,6 @@
-﻿public abstract class Option {
+﻿using System.Linq;
+
+public abstract class Option {
 	public List<string> IO = new(); // Last element is output, the rest is input
 	public abstract void Execute();
 }
@@ -29,17 +31,16 @@ public class ImportFile : Option {
 public class ExecuteProgram : Option {
     public override void Execute() {
         ScriptParser parser = new ScriptParser(IO[0]);
-		GameState gameState = new GameState();
+		GameState gameState = GameState.GetInstance();
 		if (parser == null) throw new Exception("Script must not be empty.");
         if (parser.commandList.Count == 0) throw new Exception("No commands found.");
 
-		string output = "";
-        foreach (Command cmd in parser.commandList) {
-            cmd.Execute(gameState);
-			output += cmd.ToString() + ", ";
+		string output = string.Join(", ", parser.commandList) + ".";
+        foreach (ICommand cmd in parser.commandList) {
+            cmd.Execute();
         }
 
-        output += $"\n End state {gameState.character.position} facing {gameState.character.facing.ToString().ToLower()}";
+        output += $"\nEnd state {gameState.character.position} facing {gameState.character.facing.ToString().ToLower()}.";
 		IO.Add(output);
     }
 }
