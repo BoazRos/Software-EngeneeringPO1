@@ -1,10 +1,4 @@
-﻿using System;
-using System.IO;
-using System.Collections.Generic;
-using static System.Net.Mime.MediaTypeNames;
-
-
-public abstract class Option{
+﻿public abstract class Option{
 	public string output;
 	public abstract void Execute();
 }
@@ -49,21 +43,21 @@ public class ImportFile : Option {
 }
 
 public class ExecuteProgram : Option {
-    private GameState gameState;
+	GameState gameState;
 	private string script;
 	public ExecuteProgram(string script, GameState gameState) {
-		this.gameState = gameState;
 		this.script = script;
+		this.gameState = gameState;
     }
 
     public override void Execute() {
-        ScriptParser parser = ScriptParser.ParseScript(script);
+		ScriptParser parser = new ScriptParser(script);
 		if (parser == null) throw new Exception("Script must not be empty.");
         if (parser.commandList.Count == 0) throw new Exception("No commands found.");
 
 		string outputData = "";
-        foreach (Command cmd in parser.commandList) {
-            cmd.Execute(gameState);
+        foreach (ICommand cmd in parser.commandList) {
+            cmd.Execute();
 			outputData += cmd.ToString() + ", ";
         }
 
@@ -78,7 +72,7 @@ public class CalculateMetrics : Option {
 		this.script = script;
     }
     public override void Execute() {
-        ScriptParser parser = ScriptParser.ParseScript(script);
+        ScriptParser parser = new ScriptParser(script);
 		int[] metrics = parser.GetMetricsList();
 
 		output = $"No. of commands: {metrics[0]}\nMax nesting: {metrics[1]}\nNo. of repeats {metrics[2]}\n";

@@ -1,7 +1,5 @@
 ﻿public class Program {
     public static void Main(String[] Args) {
-        GameState gameState = new GameState();
-
         Dictionary<string, Option> inputOptions = new Dictionary<string, Option>() {
                 {"SelectExample", new SelectExample() },
                 {"ImportFile" , new ImportFile(new TextFileHandler()) }
@@ -13,7 +11,7 @@
         string script = inputOption.output;
 
         Dictionary<string, Option> outputOptions = new Dictionary<string, Option>() {
-                {"ExecuteProgram", new ExecuteProgram(script, gameState)},
+                {"ExecuteProgram", new ExecuteProgram(script, GameState.GetInstance())},
                 {"CalculateMetrics", new CalculateMetrics(script)}
         };
         
