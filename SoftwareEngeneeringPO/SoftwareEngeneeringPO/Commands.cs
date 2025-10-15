@@ -75,6 +75,15 @@ public class RepeatCommand : ICommand
 
     public override string ToString()
     {
-        return "Repeat " + times;
+        string output = "";
+        ScriptParser repeatParse = new ScriptParser(body, baseIndentationBody);
+
+        for (int i = 0; i < times; i++) //loop over body x times and execute the command directly
+        {
+            foreach (ICommand cmd in repeatParse.commandList) {
+                output += cmd.ToString() + ", ";
+            }
+        }
+        return output;
     }
 }

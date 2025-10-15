@@ -58,9 +58,12 @@ public class ExecuteProgram : Option {
         if (parser.commandList.Count == 0) throw new Exception("No commands found.");
 
 		string outputData = "";
-        foreach (ICommand cmd in parser.commandList) {
-            cmd.Execute();
-			outputData += cmd.ToString() + ", ";
+        for(int i = 0; i < parser.commandList.Count; i++) {
+			parser.commandList[i].Execute();
+			outputData += parser.commandList[i].ToString();
+			if(i < parser.commandList.Count - 1) {
+				outputData += ", ";
+			}
         }
 
         outputData += $"\n End state {gameState.character.position} facing {gameState.character.facing.ToString().ToLower()}";

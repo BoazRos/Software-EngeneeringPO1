@@ -7,13 +7,19 @@ namespace TestProject {
         public void Setup() {
 
         }
-        [Test]
-        public void RunTestsExecutedProgram() {
-            string script1 = "Move 10 \n Turn right \n Move 10 \n Turn right \n Move 10 \n Turn right \n Move 10 \n Turn right \n";
-            string expectedOutput1 = "Move 10, Turn right, Move 10, Turn right, Move 10, Turn right, Move 10, Turn right, \n End state (0, 0) facing east";
-                          
-            Assert.That(TestExecuteProgram(script1, expectedOutput1));
 
+        [Test]
+        public void TestExecuteProgramBasic() {
+            string script = "Move 10 \n Turn right \n Move 10 \n Turn right \n Move 10 \n Turn right \n Move 10 \n Turn right";
+            string expectedOutput = "Move 10, Turn right, Move 10, Turn right, Move 10, Turn right, Move 10, Turn right\n End state (0, 0) facing east";
+            Assert.That(TestExecuteProgram(script, expectedOutput));
+        }
+
+        [Test]
+        public void TestExecuteProgramAdvanced() {
+            string script = "Repeat 4 times\r\n    Move 10\r\n    Turn right";
+            string expectedOutput = "Move 10, Turn right, Move 10, Turn right, Move 10, Turn right, Move 10, Turn right, \n End state (0, 0) facing east";
+            Assert.That(TestExecuteProgram(script, expectedOutput));
         }
 
         public bool TestExecuteProgram(string script, string expectedOutput) {
@@ -22,5 +28,15 @@ namespace TestProject {
             string executedScript = executeProgramOption.output;
             return (executedScript == expectedOutput);
         }
+    }    
+
+    public class TestCommands {
+        [SetUp]
+        public void Setup() {
+
+        }
+
+
+
     }
 }
