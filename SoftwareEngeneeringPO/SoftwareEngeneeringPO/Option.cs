@@ -1,13 +1,11 @@
 ﻿using System;
 using System.IO;
 using System.Collections.Generic;
+using static System.Net.Mime.MediaTypeNames;
 
-interface IOption {
-	void Execute();
-}
 
-public abstract class Option : IOption {
-	public List<string> IO = new(); // Last element is output, the rest is input
+public abstract class Option{
+	public string output;
 	public abstract void Execute();
 }
 
@@ -21,44 +19,69 @@ public class SelectExample : Option {
 	public override void Execute() {
 		Console.WriteLine("Choose of the examples");
 		string program = UI.DisplayAndGetOptions(examplePrograms);
-		IO.Add(program);
+		output = program;
 	}
 }
 
 public class ImportFile : Option {
-	public override void Execute() {
-		Console.WriteLine("Input the filepath");
-		string filePath = Console.ReadLine();
-		string fileData = FileHandler.ReadFile(filePath);
-		IO.Add(fileData);
+	private IFileHandler fileHandler;
+	public ImportFile(IFileHandler fileHandler) {
+		this.fileHandler = fileHandler;
+    }
+
+    public override void Execute() {
+		bool succes = false;
+		string fileData = "";
+        
+		while (!succes) {
+            try {
+                Console.WriteLine("Input the filepath");
+                string filePath = Console.ReadLine();
+                fileData = fileHandler.ReadFile(filePath);
+				succes = true;	
+            } catch {
+                Console.WriteLine("Something went wrong. Make sure the filePath is in this format: C:\\Users\\Desktop\\test.txt (without quotationmarks)");
+            }
+		}
+
+		output = fileData;
 	}
 }
 
 public class ExecuteProgram : Option {
+    private GameState gameState;
+	private string script;
+	public ExecuteProgram(string script, GameState gameState) {
+		this.gameState = gameState;
+		this.script = script;
+    }
+
     public override void Execute() {
-        ScriptParser parser = ScriptParser.ParseScript(IO[0]);
-		GameState gameState = new GameState();
+        ScriptParser parser = ScriptParser.ParseScript(script);
 		if (parser == null) throw new Exception("Script must not be empty.");
         if (parser.commandList.Count == 0) throw new Exception("No commands found.");
 
-		string output = "";
+		string outputData = "";
         foreach (Command cmd in parser.commandList) {
             cmd.Execute(gameState);
-			output += cmd.ToString() + ", ";
+			outputData += cmd.ToString() + ", ";
         }
 
-        output += $"\n End state {gameState.character.position} facing {gameState.character.facing.ToString().ToLower()}";
-		IO.Add(output);
+        outputData += $"\n End state {gameState.character.position} facing {gameState.character.facing.ToString().ToLower()}";
+		output = outputData;
     }
 }
 
 public class CalculateMetrics : Option {
+	string script;
+	public CalculateMetrics(string script) {
+		this.script = script;
+    }
     public override void Execute() {
-        ScriptParser parser = ScriptParser.ParseScript(IO[0]);
+        ScriptParser parser = ScriptParser.ParseScript(script);
 		int[] metrics = parser.GetMetricsList();
 
-		string output = $"No. of commands: {metrics[0]}\nMax nesting: {metrics[1]}\nNo. of repeats {metrics[2]}\n";
-		IO.Add(output);
+		output = $"No. of commands: {metrics[0]}\nMax nesting: {metrics[1]}\nNo. of repeats {metrics[2]}\n";
     }
     
 }

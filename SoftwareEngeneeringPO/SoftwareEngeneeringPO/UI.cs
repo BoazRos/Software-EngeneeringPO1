@@ -19,8 +19,4 @@ public static class UI {
 
         return dictionary[inputOptionString];
     }
-
-    public static void DisplayOption(Option option) {
-        Console.WriteLine(option.IO[^1]);
-    }
 }

@@ -1,8 +1,11 @@
 ﻿using System;
 
-public static class FileHandler { 
-	
-	public static string ReadFile(string path) {
+public interface IFileHandler {
+	string ReadFile(string path);
+} 
+
+public class TextFileHandler : IFileHandler {
+	public string ReadFile(string path) {
 		string text = "";
 		using (StreamReader reader = new StreamReader(path)) {
 			string line;
