@@ -8,6 +8,8 @@ public class SelectExample : Option {
 	
 	public SelectExample() {
 		examplePrograms["basic"] = "Move 10 \n Turn right \n Move 10 \n Turn right \n Move 10 \n Turn right \n Move 10 \n Turn right \n";
+		examplePrograms["advanced"] = "Repeat 4 times\r\n    Move 10\r\n    Turn right";
+		examplePrograms["expert"] = "Move 5\r\nTurn left\r\nTurn left\r\nMove 3\r\nTurn right\r\nRepeat 3 times\r\n    Move 1\r\n    Turn right\r\n    Repeat 5 times\r\n        Move 2\r\nTurn left";
 	}
 
 	public override void Execute() {
