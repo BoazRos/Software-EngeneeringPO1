@@ -1,5 +1,4 @@
 ﻿public static class UI {
-    
     public static void DisplayStartMenu() {   
         Console.WriteLine("Welkom bij ...");
     }

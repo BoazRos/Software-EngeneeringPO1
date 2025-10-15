@@ -1,5 +1,5 @@
 ﻿public class Program {
-    public static void Main(String[] Args) {
+    public static void Main(String[] args) {
         Dictionary<string, Option> inputOptions = new Dictionary<string, Option>() {
                 {"SelectExample", new SelectExample() },
                 {"ImportFile" , new ImportFile(new TextFileHandler()) }
@@ -14,11 +14,11 @@
                 {"ExecuteProgram", new ExecuteProgram(script, GameState.GetInstance())},
                 {"CalculateMetrics", new CalculateMetrics(script)}
         };
-        
+
         Option outputOption = UI.DisplayAndGetOptions(outputOptions);
         outputOption.Execute();
 
         string output = outputOption.output;
         Console.WriteLine(output);
-        }
+    }
 }
