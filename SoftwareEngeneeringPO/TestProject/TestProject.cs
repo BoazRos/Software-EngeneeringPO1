@@ -36,7 +36,23 @@ namespace TestProject {
 
         }
 
+        [Test]
+        public void TestMoveCommand1() {
+            TestMoveCommand(10);
+            TestMoveCommand(1000);
+            TestMoveCommand(-10);
 
+        }
+        public void TestMoveCommand(int steps) {
+            GameState.GetInstance().character.position = (0, 0);
+            GameState.GetInstance().character.facing = Direction.North;
+            
+            MoveCommand moveCommand = new MoveCommand(new string[] {steps.ToString()});
+            moveCommand.Execute();
+
+            Assert.That(GameState.GetInstance().character.position == (0, steps));
+            GameState.GetInstance().character.position = (0, 0);
+        }
 
     }
 }
