@@ -1,7 +1,4 @@
-﻿
-using System.Linq;
-
-public static class UI {
+﻿public static class UI {
     
     public static void DisplayStartMenu() {   
         Console.WriteLine("Welkom bij ...");

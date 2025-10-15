@@ -1,6 +1,4 @@
-﻿using System;
-
-public interface IFileHandler {
+﻿public interface IFileHandler {
 	string ReadFile(string path);
 } 
 
